@@ -221,7 +221,7 @@ export function DiscordPresence() {
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-xs flex-col gap-2.5">
+    <div className="flex w-full flex-col gap-2.5">
       {/* Game Activity Card */}
       <AnimatePresence mode="wait">
         {hasGame && gameActivity && (

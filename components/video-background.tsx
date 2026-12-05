@@ -5,7 +5,7 @@ export function VideoBackground({ profileOpen }: { profileOpen: boolean }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0c101b] bg-[url('/profile-bg.webp')] bg-cover bg-center"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0c101b] bg-[url('/profile-horizon.webp')] bg-cover bg-center"
     >
       <video
         autoPlay
@@ -13,9 +13,9 @@ export function VideoBackground({ profileOpen }: { profileOpen: boolean }) {
         muted
         playsInline
         className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
-        poster="/profile-bg.webp"
+        poster="/profile-horizon.webp"
       >
-        <source src={siteConfig.videoSrc} type="video/mp4" />
+        <source src={siteConfig.videoSrc} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
       </video>
 
       <div className="absolute inset-0 bg-[#090c19]/65 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(5,8,16,0.6)_100%)] backdrop-blur-[3px]" />

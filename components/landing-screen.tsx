@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { TouchEvent, WheelEvent } from "react";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 function TypingText({ text, delay = 0, speed = 80 }: { text: string; delay?: number; speed?: number }) {
   const [displayed, setDisplayed] = useState("");
@@ -129,15 +130,18 @@ export function LandingScreen({ onEnter }: LandingScreenProps) {
           initial={{ scaleX: 0, opacity: 0 }}
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{ delay: 1.1, duration: 1.2 }}
-          className="mx-auto h-px w-24 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-        />
+          aria-hidden="true"
+          className="relative mx-auto h-px w-24 bg-gradient-to-r from-transparent via-[#e1cad9]/60 to-transparent"
+        >
+          <span className="absolute top-1/2 left-1/2 size-1 -translate-1/2 rotate-45 bg-[#e9dbe6] shadow-[0_0_8px_1px_#d0badb80]" />
+        </motion.div>
 
         {/* Tagline - Typing animation */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.3, duration: 0.8 }}
-          className="text-white/40 text-xs sm:text-sm font-light tracking-[0.25em] max-w-xs mx-auto"
+          className="mx-auto max-w-xs text-xs font-light tracking-[0.21em] text-[#e4dbe9]/85 sm:text-sm"
           style={{ textShadow: "0 1px 10px rgba(0,0,0,0.8)" }}
         >
           <TypingText text={siteConfig.profile.tagline} delay={1500} speed={80} />
@@ -151,10 +155,11 @@ export function LandingScreen({ onEnter }: LandingScreenProps) {
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           onClick={enter}
-          className="relative mt-6 rounded-full border border-lavender/35 bg-[#17192b]/45 px-10 py-3 text-[11px] font-medium tracking-[0.26em] text-[#e3daef] uppercase backdrop-blur-md transition-colors duration-300 hover:border-lavender/60 hover:bg-[#25213a]/75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender"
+          className="group relative mt-6 inline-flex items-center gap-4 rounded-full border border-lavender/35 bg-[#17192b]/60 px-7 py-3 text-[11px] font-medium tracking-[0.22em] text-[#e3daef] uppercase backdrop-blur-md transition-colors duration-300 hover:border-lavender/60 hover:bg-[#25213a]/75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender"
           style={{ boxShadow: "0 0 30px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.08)" }}
         >
           Enter Profile
+          <ArrowRight aria-hidden="true" size={14} strokeWidth={1.5} className="text-[#c9bfdf] motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
         </motion.button>
       </motion.div>
 

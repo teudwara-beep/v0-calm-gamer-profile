@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import type { ReactElement } from "react";
 
 interface SocialIconProps {
@@ -41,37 +40,24 @@ steam: (
 }
 
 interface SocialLinksProps {
-  socials: Array<{ name: string; url: string; icon: string }>;
+  socials: ReadonlyArray<{ name: string; url: string; icon: string }>;
 }
 
 export function SocialLinks({ socials }: SocialLinksProps) {
   return (
-    <div className="flex items-center gap-4">
-      {socials.map((social, index) => (
-        <motion.a
+    <nav aria-label="Social links" className="flex flex-wrap items-center justify-around gap-x-1 border-t border-lavender/15 pt-2">
+      {socials.map((social) => (
+        <a
           key={social.name}
           href={social.url}
           target="_blank"
           rel="noopener noreferrer"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 * index, duration: 0.4 }}
-          className="group relative p-2.5 rounded-lg bg-gradient-to-br from-card/70 to-card/50 backdrop-blur-lg border border-border/60 hover:border-lavender/60 hover:bg-gradient-to-br hover:from-lavender/20 hover:to-purple/20 transition-all duration-500"
-          aria-label={social.name}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.92 }}
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-1.5 text-xs font-medium text-[#c8c3d6] transition-colors duration-200 hover:bg-lavender/8 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender sm:gap-2 sm:px-3"
         >
-          <SocialIcon 
-            icon={social.icon} 
-            className="h-5 w-5 text-muted-foreground group-hover:text-lavender transition-colors duration-500 ease-in-out" 
-          />
-          
-          {/* Hover tooltip */}
-          <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-muted-foreground bg-card/95 rounded border border-border/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none">
-            {social.name}
-          </span>
-        </motion.a>
+          <SocialIcon icon={social.icon} className="size-4 shrink-0" />
+          {social.name}
+        </a>
       ))}
-    </div>
+    </nav>
   );
 }
