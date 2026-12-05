@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, type RefObject } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { siteConfig } from "@/lib/config";
@@ -17,7 +18,29 @@ const statusColors = {
   offline: "bg-muted-foreground",
 } as const;
 
-export function ProfileCard() {
+export function ProfileCard({ audioRef }: { audioRef: RefObject<HTMLAudioElement | null> }) {
+  const starRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    let glint: Animation | undefined;
+    const lightStar = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      glint?.cancel();
+      glint = starRef.current?.animate([
+        { opacity: 0.65, scale: "1" },
+        { opacity: 1, scale: "1.65", offset: 0.42 },
+        { opacity: 0.65, scale: "1" },
+      ], { duration: 1100, easing: "ease-in-out" });
+    };
+    if (!audio.paused) lightStar();
+    audio.addEventListener("play", lightStar);
+    return () => {
+      audio.removeEventListener("play", lightStar);
+      glint?.cancel();
+    };
+  }, [audioRef]);
+
   const { profile, socials } = siteConfig;
   const { data, avatarUrl, decorationUrl, status, loading } = useLanyard();
   const discordUser = data?.discord_user;
@@ -38,6 +61,7 @@ export function ProfileCard() {
           </video>
           <div className={styles.glassTint} />
           <div className={styles.horizon} />
+          <div className={styles.afterglow}><span ref={starRef} /></div>
           <div className={styles.reflection} />
           <div className={styles.edgeSweep} />
         </div>

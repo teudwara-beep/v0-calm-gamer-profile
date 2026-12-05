@@ -4,6 +4,9 @@ import { useEffect, useId, useState } from "react";
 import type { RefObject } from "react";
 import { CircleAlert, Pause, Play, Volume2, VolumeX } from "lucide-react";
 
+import { TrackWaveform } from "./track-waveform";
+import styles from "./music-player.module.css";
+
 interface MusicPlayerProps {
   audioRef: RefObject<HTMLAudioElement | null>;
   onVolumeChange: (volume: number) => void;
@@ -74,15 +77,14 @@ export function MusicPlayer({
     <div
       role="group"
       aria-label="Background music"
-      className="pointer-events-auto relative flex w-fit min-w-0 max-w-full items-center gap-3 rounded-full border border-lavender/25 bg-[#141726]/85 p-1.5 pr-2 shadow-[0_10px_36px_-12px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:pl-2"
+      className={`pointer-events-auto relative flex w-[19rem] max-w-full items-center gap-3 rounded-[1.4rem] border border-lavender/25 px-3 py-1.5 backdrop-blur-xl ${styles.deck}`}
     >
       <button
         onClick={togglePlay}
         disabled={hasError}
         aria-label={hasError ? "Music unavailable" : playing ? "Pause music" : "Play music"}
-        className={`flex size-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender disabled:opacity-50 ${
-          playing ? "border-lavender/30 bg-lavender/15 text-[#e3daef]" : "border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10"
-        }`}
+        data-spinning={playing && !isLoading}
+        className={`flex size-12 shrink-0 items-center justify-center rounded-full text-[#fff1e5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender disabled:opacity-50 ${styles.recordButton}`}
       >
         {isLoading ? (
           <span className="size-4 animate-spin rounded-full border-2 border-lavender/30 border-t-lavender motion-reduce:animate-none" />
@@ -95,13 +97,14 @@ export function MusicPlayer({
         )}
       </button>
 
-      <div className="min-w-0 sm:min-w-[9.5rem]">
+      <div className="min-w-0 flex-1">
         <p className="truncate text-xs font-medium leading-4 text-[#e3daef]">
           {songName}
         </p>
         <p className="truncate text-[11px] leading-4 text-zinc-400">
           {artist} · {version}
         </p>
+        <TrackWaveform audioRef={audioRef} />
       </div>
 
       <div className="relative shrink-0 border-l border-lavender/20 pl-1.5">
