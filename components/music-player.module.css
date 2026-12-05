@@ -1,0 +1,42 @@
+.deck {
+  background: linear-gradient(125deg, rgb(42 38 55 / 96%), rgb(22 24 40 / 96%) 62%);
+  box-shadow: inset 0 1px rgb(242 225 234 / 7%), 0 9px 32px -12px rgb(5 6 16 / 76%);
+}
+
+.recordButton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #151522;
+  box-shadow: 0 2px 5px #080813, inset 0 0 0 1px #a59ab755;
+}
+.recordButton::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #746277 0 33%, transparent 35%),
+    repeating-radial-gradient(circle, transparent 0 2px, #b4a9c426 2.5px 3px),
+    conic-gradient(from 30deg, #171622, #676071 12%, #1b1b28 26% 50%, #554b60 65%, #171622 83%);
+  animation: revolve 14s linear infinite paused;
+}
+.recordButton[data-spinning="true"]::before { animation-play-state: running; }
+@keyframes revolve { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .recordButton::before { animation: none; }
+}
+
+.timeline { display: flex; align-items: center; gap: 7px; }
+.track { flex: 1; min-width: 0; position: relative; height: 24px; border-radius: 3px; }
+.track:focus-within { outline: 2px solid #d7c2e7; outline-offset: 2px; }
+.track input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+.track input:disabled { cursor: default; }
+.bars { position: absolute; inset: 0; display: flex; align-items: center; gap: 1px; pointer-events: none; }
+.bars span { flex: 1; border-radius: 2px; background: #817a96; }
+.bars span[data-played="true"] { background: #efc8b4; }
+.time { font-variant-numeric: tabular-nums; font-size: 10px; color: #c6bacf; }
+@media (forced-colors: active) {
+  .track input { opacity: 1; }
+}
