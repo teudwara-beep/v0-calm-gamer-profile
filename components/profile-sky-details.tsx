@@ -1,3 +1,4 @@
+import { SkyPlanet } from "./sky-planet";
 import styles from "./profile-sky-details.module.css";
 
 interface Star {
@@ -17,7 +18,7 @@ const constellationStars: Star[] = [
   { x: 50, y: 36, size: 2, opacity: 0.51 },
 ];
 
-const moonStars: Star[] = [
+const planetStars: Star[] = [
   { x: 37, y: 48, size: 2, opacity: 0.52 },
   { x: 63, y: 90, size: 3, opacity: 0.76 },
   { x: 146, y: 73, size: 3.5, opacity: 0.81 },
@@ -77,12 +78,12 @@ export function ProfileSkyDetails() {
           <Stars points={constellationStars} />
         </div>
       </div>
-      <div aria-hidden="true" className={`${styles.skyDetail} ${styles.moonScene}`}>
+      <div className={`${styles.skyDetail} ${styles.planetScene}`}>
         <div className={styles.skyPlane}>
           <span className={styles.detailGlow} />
-          <span className={styles.moon} />
-          <Stars points={moonStars} />
+          <Stars points={planetStars} />
         </div>
+        <SkyPlanet />
       </div>
     </>
   );
