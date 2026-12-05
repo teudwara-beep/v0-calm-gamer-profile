@@ -71,7 +71,7 @@ export function MainProfile({ onBack, audioRef, onVolumeChange }: MainProfilePro
         className="absolute inset-x-0 top-16 bottom-20 overflow-y-auto overscroll-contain px-4 sm:bottom-24 sm:px-6 lg:bottom-28"
       >
         <ProfileSkyDetails />
-        <div className="mx-auto flex min-h-full max-w-md flex-col justify-center gap-4 py-3">
+        <div className="mx-auto flex min-h-full max-w-[30rem] flex-col justify-center gap-5 py-4">
           <ProfileCard />
           <footer className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-2 text-xs leading-5 text-zinc-400">
             <p>by <span className="font-medium text-[#cbbfe3]">Theekshana</span></p>
