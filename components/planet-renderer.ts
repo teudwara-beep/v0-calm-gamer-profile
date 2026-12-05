@@ -28,13 +28,13 @@ export async function mountPlanet(host: HTMLDivElement, signal: AbortSignal) {
   const context = canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" });
   if (!context) { releaseModel(); return; }
   const renderer = new WebGLRenderer({ canvas, context, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio * 2, 3));
   renderer.toneMapping = ACESFilmicToneMapping;
   const scene = new Scene();
-  scene.add(model.scene, new HemisphereLight(0xe4dafa, 0x514564, 1.1));
-  const sun = new DirectionalLight(0xffe2d0, 2.4);
+  scene.add(model.scene, new HemisphereLight(0xbcc9ee, 0x393451, 0.85));
+  const sun = new DirectionalLight(0xd4d5f3, 1.65);
   sun.position.set(-3, 4, 3);
-  const rim = new DirectionalLight(0xa9befe, 1.2);
+  const rim = new DirectionalLight(0x92a6e2, 0.9);
   rim.position.set(3, 2, -3);
   scene.add(sun, rim);
 
