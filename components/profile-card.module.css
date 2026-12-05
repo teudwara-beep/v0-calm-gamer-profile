@@ -27,10 +27,31 @@
   display: none;
 }
 
+.cardVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface {
+    background: #181928 url("/card-bg.webp") center 26% / cover;
+  }
+
+  .cardVideo {
+    display: none;
+  }
+}
+
 .glassTint {
   position: absolute;
   inset: 0;
-  background: linear-gradient(150deg, rgb(120 122 174 / 10%), transparent 64%, rgb(80 97 142 / 8%));
+  background:
+    linear-gradient(90deg, rgb(16 17 33 / 69%), rgb(19 20 39 / 65%) 58%, rgb(23 24 44 / 34%)),
+    linear-gradient(to top, rgb(17 18 35 / 54%), transparent 35%);
   box-shadow: inset 0 1px 0 rgb(241 233 255 / 7%);
 }
 
@@ -39,7 +60,7 @@
   inset: 0 0 auto;
   height: 10rem;
   overflow: hidden;
-  mask-image: linear-gradient(to bottom, black 64%, transparent);
+  mask-image: linear-gradient(to bottom, black 48%, transparent);
 }
 
 .horizon::before {
