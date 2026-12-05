@@ -33,7 +33,7 @@ export function ProfileCard() {
       <article className={styles.card}>
         <div aria-hidden="true" className={styles.backPlate} />
         <div aria-hidden="true" className={styles.surface}>
-          <video autoPlay loop muted playsInline className="absolute inset-0 h-full w-full object-cover opacity-[0.06] motion-reduce:hidden">
+          <video autoPlay loop muted playsInline poster="/card-bg.webp" className={styles.cardVideo}>
             <source src="/card-bg.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
           </video>
           <div className={styles.glassTint} />
@@ -83,7 +83,7 @@ export function ProfileCard() {
               <p className="mt-1 text-[10px] tracking-[0.18em] text-[#c9c4d6] uppercase">Gamer Profile</p>
             </div>
           </header>
-          <p className="text-pretty text-sm leading-relaxed text-[#d4d0df]">{profile.bio}</p>
+          <p className="text-pretty text-sm leading-relaxed text-[#edeaf4]">{profile.bio}</p>
           <DiscordPresence />
           <SocialLinks socials={socials} />
         </div>
