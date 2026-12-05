@@ -19,12 +19,11 @@
     left: calc(50% - 24rem);
   }
 
-  .moonScene {
+  .planetScene {
     left: calc(50% + 24rem);
   }
 }
 
-.moon,
 .detailGlow,
 .links,
 .stars {
@@ -78,20 +77,10 @@
   box-shadow: 0 0 7px 1px rgb(var(--sky-glow) / 40%);
 }
 
-.moon,
 .detailGlow {
   top: 48%;
   left: 50%;
   transform: translate(-50%, -50%);
-}
-
-.moon {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, rgb(var(--sky-light)), #b2bee5);
-  mask-image: radial-gradient(circle 12px at 33% 35%, transparent 96%, black);
-  opacity: 0.36;
 }
 
 .detailGlow {
@@ -99,10 +88,6 @@
   height: 96px;
   background: radial-gradient(ellipse, rgb(var(--sky-glow) / 13%), transparent 70%);
   opacity: 0;
-}
-
-.moonScene:hover .moon {
-  opacity: 0.63;
 }
 
 .skyPlane {
@@ -117,7 +102,7 @@
     --parallax-y: -6px;
   }
 
-  .moonScene {
+  .planetScene {
     --parallax-x: -17px;
     --parallax-y: -9px;
   }
@@ -132,10 +117,50 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .moon,
   .detailGlow,
   .links,
   .stars {
     transition: none;
   }
 }
+
+.planetMount {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .planetMount {
+    background: center / contain no-repeat url("/models/dusk-planet.webp");
+  }
+}
+
+.planetMount[data-ready] { background: none; }
+.planetMount canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+.planetMount canvas:active { cursor: grabbing; }
+.planetMount canvas:focus-visible {
+  outline: 1px solid #c9bcdc88;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+.planetHint {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  font-size: 11px;
+  color: #d3cada;
+  opacity: 0;
+}
+.planetScene:hover .planetMount[data-ready] + .planetHint,
+.planetMount[data-ready]:focus-within + .planetHint { opacity: 1; }
+.planetHint span:last-child,
+.planetMount:has(canvas:focus-visible) + .planetHint span:first-child { display: none; }
+.planetMount:has(canvas:focus-visible) + .planetHint span:last-child { display: inline; }
